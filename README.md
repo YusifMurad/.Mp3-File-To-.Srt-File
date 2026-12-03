@@ -1,92 +1,31 @@
-İşte son README — GitHub'da README.md'yi aç, içini tamamen sil, bunu yapıştır:
-markdown# 🎵 MP3 to SRT Converter
+# MP3 File to SRT File
 
-Convert MP3 audio files to SRT subtitle files using OpenAI Whisper — free, no installation needed.
+Convert MP3 audio files into `.srt` subtitle files for free using OpenAI Whisper on Google Colab, with no local installation required.
 
-## 🚀 Try it Live
+## What I Built and Why
+When working with audio and video content (such as narrations, clips, or videos needing captions), manually writing timestamps and subtitles takes a lot of time, while local transcription can be slow or heavy on a standard laptop. I built this notebook workflow so anyone can turn an MP3 file into a clean `.srt` subtitle file quickly in the browser using free cloud GPU/compute resources.
 
-👉 [Open on Hugging Face Spaces](https://huggingface.co/spaces/YusifMurad/mp3-to-srt-converter)
+## Problem Solved
+- Manual subtitle creation and timestamping are slow and error-prone.
+- Running speech-to-text models locally requires setup and hardware resources that are not always available or fast enough.
+- Many online transcription tools either limit usage, cost money, or require complex workflows.
 
----
+## Tools & Technologies Used
+- **OpenAI Whisper:** Speech recognition model used to transcribe spoken audio into text and generate subtitle segments/timestamps.
+- **Google Colab:** Cloud notebook environment used to run the script for free without local setup.
+- **Python:** Scripting and file handling for processing audio and exporting `.srt` output.
 
-## 📖 User Guide
+## Installation & Usage
+No local installation is needed to run the notebook:
 
-**Step 1 — Open the app**
-Click the link above to open the app on Hugging Face Spaces.
+1. Open the notebook in **Google Colab**.
+2. Upload your `.mp3` audio file when prompted (or place it in the notebook working environment / Google Drive if configured).
+3. Run the notebook cells in order (`Runtime` -> `Run all`, or execute cell by cell).
+4. Once transcription finishes, download the generated `.srt` subtitle file and use it in your video editor or media player.
 
-**Step 2 — Upload your file**
-- Select the language of your audio from the dropdown
-- Upload your audio file
-- Click **Convert to SRT →**
+*(Optional local note: If adapting the code locally in Python, install the required Whisper and audio dependencies via `pip` before running the script.)*
 
-**Step 3 — Download your SRT**
-- Click the filename (e.g. `audio.srt`) under **Download SRT File**
-- A new tab will open showing the subtitle text
-- Press **Ctrl+S** (Windows) or **Cmd+S** (Mac) to save the file
-
-> ⚠️ Make sure to run Cell 1 fully before running Cell 2 if using Google Colab!
-
----
-
-## ⚙️ How It Works
-
-**FFmpeg** splits the audio into processable chunks.
-
-**OpenAI Whisper** converts each chunk into text using AI trained on 680,000 hours of audio.
-
-**Timestamp calculator** finds the exact start and end time of each sentence.
-
-**SRT formatter** writes everything into subtitle blocks and saves as `.srt`.
-
----
-
-## 🌍 Supported Languages
-
-| Language | Code |
-|----------|------|
-| Italian | `it` |
-| English | `en` |
-| Turkish | `tr` |
-| Azerbaijani | `az` |
-| Russian | `ru` |
-| Spanish | `es` |
-| French | `fr` |
-| German | `de` |
-| Arabic | `ar` |
-| Japanese | `ja` |
-| Chinese | `zh` |
-| Portuguese | `pt` |
-
----
-
-## 📁 Files
-
-| File | Purpose |
-|------|---------|
-| `Mp3toSrt.ipynb` | Open in Google Colab to run manually |
-| `app.py` | Powers the Hugging Face Space |
-| `requirements.txt` | Python dependencies |
-
----
-
-## 📁 Supported Input Formats
-
-MP3, WAV, M4A, OGG, FLAC, MP4
-
----
-
-## ⚠️ Notes
-
-- First run takes ~2 minutes (model download)
-- Free Google Colab has limited GPU time
-- Large files may take longer to process
-- The public link expires after 1 week — simply re-run Cell 2 to get a new one
-
----
-
-## 🛠️ Built With
-
-- [OpenAI Whisper](https://github.com/openai/whisper)
-- [Google Colab](https://colab.research.google.com)
-- [Gradio](https://gradio.app)
-- [Hugging Face Spaces](https://yusifmurad-mp3-to-srt-converter.hf.space/)
+## Challenges Faced
+- **Session & File Handling in Colab:** Uploaded files in Colab can reset when a runtime disconnects or restarts, so downloading the generated `.srt` file promptly is important.
+- **Model Speed vs. Accuracy Trade-off:** Larger Whisper models improve transcription accuracy, while smaller models run faster—choosing the right balance depends on audio length, clarity, and available runtime.
+- **Audio Clarity & Formatting:** Background noise, fast speech, or punctuation/line breaks in subtitles can require quick review and minor cleanup in the final `.srt` file.
